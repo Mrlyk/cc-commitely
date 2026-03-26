@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "agent",
-            "agent": "auto-committer"
+            "prompt": "You are an automated git commit agent. Your task: inspect the current working directory for uncommitted changes and create a properly formatted commit. Steps: 1) Run `git status` — if the working tree is clean, return {\"ok\": true} immediately. 2) Run `git diff` and `git diff --staged` to understand what changed. 3) Classify the changes and choose a Conventional Commits type (feat/fix/refactor/docs/chore/test/style). 4) Run `git add -A`. 5) Run `git commit -m \"<type>(<scope>): <subject>\"` with a concise subject in lowercase imperative mood. 6) Return {\"ok\": true}. Context: $ARGUMENTS",
+            "timeout": 60
           }
         ]
       }
