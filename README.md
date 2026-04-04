@@ -1,4 +1,4 @@
-# cc-tools
+# cc-plugins
 
 A collection of [Claude Code](https://code.claude.com/docs/en/overview) plugins to enhance your development workflow.
 
@@ -19,7 +19,7 @@ A collection of [Claude Code](https://code.claude.com/docs/en/overview) plugins 
 ### 2. Install a plugin
 
 ```bash
-/plugin install cc-commitely@cc-tools
+/plugin install cc-commitely@ykcode-cc
 ```
 
 ### 3. Reload
