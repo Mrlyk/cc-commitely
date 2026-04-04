@@ -11,16 +11,18 @@ Claude Code finishes responding
   └── Stop hook fires
        └── check-uncommitted.sh runs
             ├── No changes? → exit normally
-            └── Changes detected? → block stop, ask Claude to commit
-                 └── Claude invokes /cc-commitely:git-commit skill
+            └── Changes detected? → block stop, trigger agent
+                 └── cc-commitely:auto-committer agent (Haiku)
+                      ├── git log → detect commit language
                       ├── git diff → analyze changes
                       ├── semantic grouping → group by feature
                       └── git commit (one per group)
 ```
 
 1. When Claude Code finishes a response, the `Stop` hook runs a shell script to check for uncommitted changes.
-2. If changes are detected, the hook blocks Claude from stopping and instructs it to use the `git-commit` skill.
-3. The skill analyzes all changes via `git diff`, groups them by semantic purpose, and creates one commit per group following the Conventional Commits format.
+2. If changes are detected, the hook blocks Claude from stopping and triggers the `auto-committer` agent.
+3. The agent runs on Claude Haiku to save tokens, analyzes all changes via `git diff`, groups them by semantic purpose, and creates one commit per group following the Conventional Commits format.
+4. Commit subject language is auto-detected from recent `git log` history.
 
 ## Installation
 
@@ -76,14 +78,12 @@ Format: `<type>(<scope>): <subject>`
 | `ci` | Changes to CI configuration |
 | `revert` | Reverts a previous commit |
 
-The commit subject language follows the session language automatically.
+The commit subject language is auto-detected from recent git log history.
 
 ```
 feat(auth): add OAuth2 login with GitHub
 fix(hooks): 修复快速停止事件导致重复提交的问题
 ```
-
-See [skills/git-commit/SKILL.md](skills/git-commit/SKILL.md) for the full commit specification.
 
 ## Plugin Structure
 
@@ -91,12 +91,11 @@ See [skills/git-commit/SKILL.md](skills/git-commit/SKILL.md) for the full commit
 cc-commitely/
 ├── .claude-plugin/
 │   └── plugin.json          # Plugin manifest
+├── agents/
+│   └── auto-committer.md    # Haiku agent: commit workflow & convention
 ├── hooks/
 │   ├── hooks.json            # Stop hook configuration
 │   └── check-uncommitted.sh  # Detects uncommitted changes
-└── skills/
-    └── git-commit/
-        └── SKILL.md          # Commit convention & workflow
 ```
 
 ## Development

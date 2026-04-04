@@ -11,16 +11,18 @@ Claude Code 完成响应
   └── Stop hook 触发
        └── check-uncommitted.sh 执行
             ├── 无变更？ → 正常退出
-            └── 检测到变更？ → 阻止退出，要求 Claude 提交
-                 └── Claude 调用 /cc-commitely:git-commit skill
+            └── 检测到变更？ → 阻止退出，触发 agent
+                 └── cc-commitely:auto-committer agent（Haiku）
+                      ├── git log → 检测提交语言
                       ├── git diff → 分析变更
                       ├── 语义分组 → 按功能归类
                       └── git commit（每组一次提交）
 ```
 
 1. Claude Code 完成响应时，`Stop` hook 运行 shell 脚本检查是否有未提交的变更。
-2. 如果检测到变更，hook 会阻止 Claude 停止，并指示它使用 `git-commit` skill。
-3. Skill 通过 `git diff` 分析所有变更，按语义目的分组，每组创建一个符合 Conventional Commits 规范的 commit。
+2. 如果检测到变更，hook 会阻止 Claude 停止并触发 `auto-committer` agent。
+3. Agent 使用 Claude Haiku 模型运行以节省 token，通过 `git diff` 分析所有变更，按语义目的分组，每组创建一个符合 Conventional Commits 规范的 commit。
+4. 提交信息语言根据最近的 `git log` 历史自动检测。
 
 ## 安装
 
@@ -76,14 +78,12 @@ claude --plugin-dir /path/to/cc-commitely
 | `ci` | CI 配置变更 |
 | `revert` | 回滚之前的提交 |
 
-提交信息语言自动跟随会话语言。
+提交信息语言根据最近的 git log 历史自动检测。
 
 ```
 feat(auth): 新增 GitHub OAuth2 登录
 fix(hooks): prevent double-commit on rapid stop events
 ```
-
-完整的提交规范见 [skills/git-commit/SKILL.md](skills/git-commit/SKILL.md)。
 
 ## 插件结构
 
@@ -91,12 +91,11 @@ fix(hooks): prevent double-commit on rapid stop events
 cc-commitely/
 ├── .claude-plugin/
 │   └── plugin.json          # 插件清单
+├── agents/
+│   └── auto-committer.md    # Haiku agent：提交工作流与规范
 ├── hooks/
 │   ├── hooks.json            # Stop hook 配置
 │   └── check-uncommitted.sh  # 检测未提交变更
-└── skills/
-    └── git-commit/
-        └── SKILL.md          # 提交规范与工作流
 ```
 
 ## 开发
