@@ -35,7 +35,7 @@ Claude Code 完成响应
 ### 第 2 步：安装插件
 
 ```bash
-/plugin install cc-commitely@Mrlyk-cc-commitely
+/plugin install cc-commitely@cc-tools
 ```
 
 安装时会提示选择安装范围：
