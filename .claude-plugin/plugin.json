@@ -1,6 +1,6 @@
 {
   "name": "cc-commitely",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Automatically create git commits after each Claude Code session based on file changes",
   "author": {
     "name": "liaoyk"
