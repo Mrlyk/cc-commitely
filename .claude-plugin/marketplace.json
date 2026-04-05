@@ -8,7 +8,7 @@
       "name": "cc-commitely",
       "source": "./plugins/cc-commitely",
       "description": "Automatically create git commits after each Claude Code session based on file changes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "liaoyk"
       },
