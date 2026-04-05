@@ -24,6 +24,8 @@ Claude Code finishes responding
 3. The agent runs on Claude Haiku to save tokens, analyzes all changes via `git diff`, groups them by semantic purpose, and creates one commit per group following the Conventional Commits format.
 4. Commit subject language is auto-detected from recent `git log` history.
 
+**Excluded directories**: The change detection script automatically ignores the following AI tool directories, as they contain runtime configuration rather than business code: `.claude/`, `.superharness/`, `.cursor/`, `.gemini/`, `.codex/`, `.windsurf/`, `.augment/`. If you need to commit files in these directories, use `git add` and `git commit` manually.
+
 ## Installation
 
 ### Step 1: Add the marketplace

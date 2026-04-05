@@ -81,3 +81,4 @@ chore(deps): upgrade eslint to v9
 - Never force push
 - Only commit to the current branch
 - Do not add `[skip ci]` or other CI directives unless explicitly instructed
+- Skip files under these AI tool directories — they are runtime config, not business code: `.claude/`, `.superharness/`, `.cursor/`, `.gemini/`, `.codex/`, `.windsurf/`, `.augment/`

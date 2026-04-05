@@ -24,6 +24,8 @@ Claude Code 完成响应
 3. Agent 使用 Claude Haiku 模型运行以节省 token，通过 `git diff` 分析所有变更，按语义目的分组，每组创建一个符合 Conventional Commits 规范的 commit。
 4. 提交信息语言根据最近的 `git log` 历史自动检测。
 
+**排除目录**：变更检测脚本会自动忽略以下 AI 工具目录，因为它们包含的是运行时配置而非业务代码：`.claude/`、`.superharness/`、`.cursor/`、`.gemini/`、`.codex/`、`.windsurf/`、`.augment/`。如需提交这些目录下的文件，请手动执行 `git add` 和 `git commit`。
+
 ## 安装
 
 ### 第 1 步：添加 marketplace
