@@ -37,7 +37,7 @@ Claude Code finishes responding
 ### Step 2: Install the plugin
 
 ```bash
-/plugin install cc-commitely@ykcc-plugins
+/plugin install cc-commitely@mrlyk-plugins
 ```
 
 You will be prompted to choose an installation scope:

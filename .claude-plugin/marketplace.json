@@ -1,7 +1,7 @@
 {
-  "name": "ykcc-plugins",
+  "name": "mrlyk-plugins",
   "owner": {
-    "name": "liaoyk"
+    "name": "Mrlyk"
   },
   "plugins": [
     {
@@ -14,6 +14,17 @@
       },
       "license": "MIT",
       "keywords": ["git", "commit", "automation"]
+    },
+    {
+      "name": "superskills",
+      "source": {
+        "source": "git-subdir",
+        "url": "Mrlyk/superskills",
+        "path": "plugins/superskills"
+      },
+      "description": "Less is more: minimal coding harness — self-learning, convention discovery, clarification, final test pass.",
+      "license": "MIT",
+      "keywords": ["harness", "skills", "memory", "conventions"]
     }
   ]
 }

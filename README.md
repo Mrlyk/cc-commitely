@@ -7,19 +7,21 @@ A collection of [Claude Code](https://code.claude.com/docs/en/overview) plugins 
 | Plugin | Description |
 |--------|-------------|
 | [cc-commitely](plugins/cc-commitely/) | Auto-commit with Conventional Commits after each session |
+| [superskills](https://github.com/Mrlyk/superskills) | Less is more: minimal coding harness — self-learning, convention discovery, clarification, final test pass |
 
 ## Installation
 
 ### 1. Add the marketplace
 
 ```bash
-/plugin marketplace add Mrlyk/cc-commitely
+/plugin marketplace add Mrlyk/cc-plugins
 ```
 
 ### 2. Install a plugin
 
 ```bash
-/plugin install cc-commitely@ykcode-cc
+/plugin install cc-commitely@mrlyk-plugins
+/plugin install superskills@mrlyk-plugins
 ```
 
 ### 3. Reload
